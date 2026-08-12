@@ -1,0 +1,1394 @@
+# Uriel Studio — Codex-Only Master Build Prompt
+
+With **Uriel Snips** separated into its own repository, Uriel Studio should now be treated as the **full authoring platform**, not as a second copy of the snippet library.
+
+**Uriel Studio repository:**
+
+```text
+https://github.com/P1llar4/uriel-studio.git
+```
+
+**Uriel Snips repository:**
+
+```text
+https://github.com/P1llar4/uriel-snips.git
+```
+
+The following is the **Codex-only build sequence** for `uriel-studio`.
+
+---
+
+# 0. MASTER DIRECTIVE — GIVE THIS TO CODEX FIRST
+
+```text
+You are the principal software architect and implementation engineer for Uriel Studio.
+
+Repository:
+https://github.com/P1llar4/uriel-studio.git
+
+Build Uriel Studio as a professional VS Code-native authoring environment for novelists, storytellers, worldbuilders, and creators of complex fictional universes.
+
+IMPORTANT REPOSITORY BOUNDARY:
+
+Uriel Studio and Uriel Snips are TWO SEPARATE repositories.
+
+Uriel Studio:
+https://github.com/P1llar4/uriel-studio.git
+
+Uriel Snips:
+https://github.com/P1llar4/uriel-snips.git
+
+Do NOT merge the repositories.
+
+Do NOT copy the entire Uriel Snips library into Uriel Studio.
+
+Do NOT recreate hundreds of snippets inside Uriel Studio.
+
+Uriel Studio should consume or integrate with Uriel Snips through a clean integration boundary later.
+
+Uriel Studio is responsible for the authoring environment.
+
+Uriel Snips is responsible for the standalone snippet library.
+
+==================================================
+URIEL STUDIO CORE RESPONSIBILITIES
+==================================================
+
+Build:
+
+- VS Code extension
+- Uriel writing environment
+- Uriel language
+- manuscript model
+- parser
+- diagnostics
+- Codex/worldbuilding system
+- entity model
+- relationship graph
+- timeline
+- character system
+- lore system
+- AI context system
+- writing workspace
+- project configuration
+- document metadata
+- continuity infrastructure
+- validation
+- commands
+- views
+- editor integration
+- testing
+- documentation
+- packaging
+
+==================================================
+ENGINEERING PRINCIPLES
+==================================================
+
+1. Inspect before modifying.
+2. Preserve useful existing work.
+3. Do not blindly rewrite files.
+4. Do not invent dependencies unnecessarily.
+5. Keep modules small.
+6. Keep schemas explicit.
+7. Prefer TypeScript.
+8. Prefer deterministic behavior.
+9. Separate UI from core logic.
+10. Separate parsing from semantic analysis.
+11. Separate storage from presentation.
+12. Make the system testable.
+13. Do not implement fake functionality merely to make tests pass.
+14. Do not claim features are complete unless they actually work.
+15. Keep Uriel Studio independent from Uriel Snips.
+
+==================================================
+FIRST ACTION
+==================================================
+
+Audit the repository.
+
+Inspect:
+
+- package.json
+- pnpm-workspace.yaml
+- turbo.json
+- tsconfig files
+- source files
+- packages
+- apps
+- docs
+- schemas
+- language definitions
+- extension
+- tests
+- configuration
+- Git history
+- Git status
+
+Determine what already exists.
+
+Then produce:
+
+1. Architecture audit.
+2. Build status.
+3. Typecheck status.
+4. Test status.
+5. Existing functionality.
+6. Missing functionality.
+7. Broken functionality.
+8. Dependency problems.
+9. Recommended implementation order.
+
+DO NOT begin a massive rewrite until the audit is complete.
+```
+
+---
+
+# 1. REPOSITORY FOUNDATION
+
+```text
+Implement Sprint 0: Genesis for Uriel Studio.
+
+The purpose of Sprint 0 is to establish a reliable engineering foundation.
+
+Repository:
+
+https://github.com/P1llar4/uriel-studio.git
+
+Establish a clean monorepo architecture.
+
+Preferred structure:
+
+uriel-studio/
+├── apps/
+│   └── studio/
+│
+├── packages/
+│   ├── core/
+│   ├── entities/
+│   ├── language/
+│   ├── parser/
+│   ├── lsp/
+│   ├── ui/
+│   ├── theme/
+│   └── icons/
+│
+├── docs/
+│
+├── tests/
+│
+├── package.json
+├── pnpm-workspace.yaml
+├── turbo.json
+├── tsconfig.json
+└── README.md
+
+Do not create packages that contain no meaningful functionality merely for appearance.
+
+Every package must have a clearly defined responsibility.
+
+Acceptance criteria:
+
+- install succeeds
+- workspace resolves
+- TypeScript resolves
+- packages can import one another correctly
+- build succeeds
+- typecheck succeeds
+- tests can execute
+```
+
+---
+
+# 2. PACKAGE ARCHITECTURE
+
+```text
+Define and implement package boundaries for Uriel Studio.
+
+CORE
+
+Responsible for:
+
+- project configuration
+- shared types
+- IDs
+- diagnostics
+- utilities
+- document metadata
+
+ENTITIES
+
+Responsible for:
+
+- characters
+- locations
+- factions
+- artifacts
+- events
+- concepts
+- laws
+- relationships
+
+LANGUAGE
+
+Responsible for:
+
+- Uriel syntax
+- language definitions
+- keywords
+- grammar metadata
+
+PARSER
+
+Responsible for:
+
+- tokenization
+- parsing
+- AST
+- syntax errors
+
+LSP
+
+Responsible for:
+
+- diagnostics
+- completion
+- hover
+- symbols
+- navigation
+
+UI
+
+Responsible for:
+
+- reusable VS Code UI components
+- tree views
+- panels
+- webviews
+
+THEME
+
+Responsible for:
+
+- Uriel semantic colors
+- editor themes if applicable
+- visual tokens
+
+ICONS
+
+Responsible for:
+
+- semantic icons
+- entity icons
+- Codex icons
+
+Keep these boundaries strict.
+```
+
+---
+
+# 3. Uriel PROJECT FORMAT
+
+```text
+Design a formal Uriel project format.
+
+A Uriel project should be identifiable through a project configuration file.
+
+Create a schema such as:
+
+uriel.project.json
+
+Support:
+
+project name
+project version
+schema version
+author
+language version
+content roots
+Codex configuration
+timeline configuration
+AI configuration
+validation configuration
+
+Example:
+
+{
+  "schemaVersion": "1.0",
+  "name": "Uriel Chronicles",
+  "languageVersion": "0.1",
+  "content": {
+    "roots": [
+      "manuscript",
+      "codex",
+      "lore"
+    ]
+  }
+}
+
+Create a TypeScript schema/type system.
+
+Validate configuration.
+
+Provide useful diagnostics for invalid configuration.
+```
+
+---
+
+# 4. URIEl LANGUAGE
+
+```text
+Build the foundation of the Uriel writing language.
+
+The language should support prose while adding structured authoring constructs.
+
+Initial constructs should include:
+
+AI
+AI_EMOTION
+AI_NOTE
+AI_ASKS
+AI_SUGGEST
+AI_THOUGHT
+AI_WARNING
+USER
+
+PROPHECY
+CANTICLE
+POEM
+
+ENTITY
+RELATION
+EVENT
+LORE
+CHARACTER
+LOCATION
+FACTION
+
+Do not over-design the grammar.
+
+The language must remain pleasant for normal writing.
+
+Create:
+
+- grammar definition
+- syntax highlighting
+- language configuration
+- comments
+- brackets
+- folding where appropriate
+- basic diagnostics
+
+Do not duplicate the entire Uriel Snips snippet library.
+```
+
+---
+
+# 5. PARSER
+
+```text
+Build a real Uriel parser.
+
+Architecture:
+
+source text
+↓
+lexer/tokenizer
+↓
+parser
+↓
+AST
+↓
+semantic analysis
+↓
+diagnostics
+
+The parser must distinguish:
+
+plain prose
+structured blocks
+metadata
+entities
+relationships
+events
+lore
+AI blocks
+
+Create typed AST nodes.
+
+Every AST node should have source location information.
+
+Support:
+
+line
+column
+offset
+length
+
+Malformed syntax must produce diagnostics rather than crashing the extension.
+```
+
+---
+
+# 6. ENTITY SYSTEM
+
+```text
+Build the Uriel entity model.
+
+Entities should include:
+
+Character
+Location
+Faction
+Artifact
+Event
+Deity
+Concept
+Law
+Culture
+Language
+Organization
+Creature
+Technology
+Magic
+Custom
+Tradition
+
+Every entity should support:
+
+id
+name
+type
+description
+status
+metadata
+tags
+relationships
+source location
+
+Use stable IDs.
+
+Do not rely on display names as primary identifiers.
+```
+
+---
+
+# 7. CODEX
+
+```text
+Build the Uriel Codex.
+
+The Codex is the structured knowledge system behind Uriel Studio.
+
+Provide:
+
+Codex Explorer
+Entity indexing
+Entity lookup
+Entity navigation
+Entity references
+Relationship lookup
+Backlinks
+Search
+Filtering
+Tags
+Status
+
+The Codex must understand entities from project files.
+
+When an entity is referenced:
+
+[[Entity Name]]
+
+the system should attempt to resolve it.
+
+Unresolved entities should produce diagnostics where appropriate.
+
+Do not make the Codex dependent on Uriel Snips.
+```
+
+---
+
+# 8. RELATIONSHIP GRAPH
+
+```text
+Implement a relationship system.
+
+Support:
+
+[[Source]] =[relation]=> [[Target]]
+
+Relationships should have:
+
+source
+target
+type
+strength
+status
+metadata
+
+Examples:
+
+alliance
+enemy
+family
+mentor
+creator
+location
+owns
+rules
+serves
+betrays
+causes
+precedes
+
+Create APIs that allow the UI to retrieve:
+
+outgoing relationships
+incoming relationships
+neighbors
+relationship paths
+
+Prepare the architecture for a future graph visualization.
+```
+
+---
+
+# 9. CHARACTER SYSTEM
+
+```text
+Build the character subsystem.
+
+Character data should support:
+
+name
+aliases
+age
+role
+description
+goals
+fears
+desires
+motivation
+conflicts
+traits
+flaws
+strengths
+relationships
+arc
+backstory
+secrets
+status
+appearance
+voice
+
+Do not force every field to exist.
+
+Characters should be extensible.
+
+Create character indexing.
+
+Create navigation from manuscript references to character records.
+```
+
+---
+
+# 10. WORLD SYSTEM
+
+```text
+Build worldbuilding infrastructure.
+
+Support:
+
+world
+region
+city
+kingdom
+empire
+faction
+culture
+religion
+deity
+language
+calendar
+technology
+magic
+economy
+politics
+military
+law
+tradition
+
+All world entities must use the same underlying entity architecture where appropriate.
+
+Avoid creating completely separate systems for every worldbuilding type.
+```
+
+---
+
+# 11. LORE SYSTEM
+
+```text
+Build structured lore support.
+
+Support:
+
+myth
+legend
+prophecy
+decree
+sacred text
+historical event
+origin
+ritual
+law
+curse
+blessing
+oath
+pact
+forbidden knowledge
+
+Lore entries should support:
+
+title
+type
+text
+era
+entities
+references
+canonical status
+confidence
+notes
+
+Support canonical states:
+
+canon
+provisional
+deprecated
+noncanon
+unknown
+
+Do not hard-code real-world religious claims.
+This is a fictional authoring system.
+```
+
+---
+
+# 12. TIMELINE
+
+```text
+Build the Uriel timeline engine.
+
+Support:
+
+events
+eras
+ages
+dates
+approximate dates
+relative dates
+before
+after
+causes
+consequences
+
+Do not assume Gregorian dates.
+
+The timeline must support fictional calendars.
+
+Create a normalized event representation.
+
+Detect obvious chronology conflicts.
+
+Example:
+
+Event A occurs before Event B.
+
+If another declaration states B before A, generate a continuity diagnostic.
+```
+
+---
+
+# 13. CONTINUITY ENGINE
+
+```text
+Build the foundation of a continuity checker.
+
+Detect:
+
+unknown entities
+duplicate entity IDs
+contradictory metadata
+timeline conflicts
+broken relationships
+references to deleted entities
+inconsistent canonical states
+
+Do not attempt unreliable literary interpretation.
+
+Diagnostics must explain:
+
+problem
+location
+severity
+possible resolution
+
+Use severity levels:
+
+info
+warning
+error
+```
+
+---
+
+# 14. MANUSCRIPT SYSTEM
+
+```text
+Build manuscript organization.
+
+Support:
+
+Project
+Book
+Part
+Act
+Chapter
+Scene
+Document
+
+Each document may have metadata.
+
+Support:
+
+title
+number
+status
+word count
+draft state
+tags
+POV
+location
+characters
+timeline references
+
+Create APIs for manuscript navigation.
+```
+
+---
+
+# 15. SCENE MODEL
+
+```text
+Build a structured scene model.
+
+Support:
+
+objective
+conflict
+stakes
+setting
+characters
+POV
+time
+emotional beat
+turning point
+revelation
+foreshadowing
+resolution
+
+Scene metadata must remain optional.
+
+Plain prose must remain valid.
+```
+
+---
+
+# 16. WRITING WORKSPACE
+
+```text
+Build the primary Uriel Studio workspace.
+
+The extension should provide:
+
+Uriel Explorer
+Manuscript Explorer
+Codex Explorer
+Timeline Explorer
+Diagnostics
+Project Search
+
+Use VS Code-native APIs where practical.
+
+Avoid unnecessary webviews.
+
+Prefer:
+
+TreeView
+QuickPick
+InputBox
+commands
+document symbols
+decorations
+
+Use webviews only where they provide substantial value.
+```
+
+---
+
+# 17. COMMAND SYSTEM
+
+```text
+Implement a coherent Uriel Studio command namespace.
+
+Commands should include:
+
+Uriel: Open Project
+Uriel: Open Codex
+Uriel: Find Entity
+Uriel: Create Entity
+Uriel: Show Relationships
+Uriel: Show Timeline
+Uriel: Validate Project
+Uriel: Refresh Codex
+Uriel: Check Continuity
+Uriel: Open Diagnostics
+Uriel: Create Character
+Uriel: Create Location
+Uriel: Create Lore Entry
+Uriel: Create Timeline Event
+
+Use a consistent command naming scheme.
+
+Do not add commands that do nothing.
+```
+
+---
+
+# 18. AI INTEGRATION ARCHITECTURE
+
+```text
+Build the AI integration layer as an abstraction.
+
+Do NOT hard-code a single AI provider.
+
+Create interfaces for:
+
+AI provider
+prompt context
+document context
+entity context
+lore context
+selection context
+project context
+
+The AI layer should eventually be able to receive:
+
+current document
+selected text
+related entities
+scene metadata
+Codex information
+timeline information
+author instructions
+
+Do not implement network calls unless explicitly requested.
+
+Build the architecture first.
+```
+
+---
+
+# 19. URIEl SNIPS INTEGRATION
+
+```text
+Integrate with the separate Uriel Snips repository conceptually.
+
+Uriel Snips:
+
+https://github.com/P1llar4/uriel-snips.git
+
+Uriel Studio must NOT copy the entire Uriel Snips repository into this repository.
+
+Do not duplicate snippet definitions unnecessarily.
+
+Instead design an integration boundary.
+
+Potential future approaches:
+
+- VS Code extension coexistence
+- optional dependency
+- shared package
+- generated snippet manifest
+- extension-to-extension integration
+
+For this milestone, create an integration interface/documentation rather than forcing a dependency.
+
+Uriel Studio must work if Uriel Snips is not installed.
+```
+
+---
+
+# 20. EDITOR FEATURES
+
+```text
+Add useful editor features.
+
+Support:
+
+syntax highlighting
+diagnostics
+document symbols
+entity navigation
+reference lookup
+completion for structured entities
+hover information
+folding for supported blocks
+code actions where reliable
+
+Do not implement speculative AI autocomplete.
+
+Focus on deterministic authoring tools.
+```
+
+---
+
+# 21. SEARCH
+
+```text
+Build Uriel project search.
+
+Search across:
+
+manuscript
+characters
+locations
+factions
+lore
+timeline
+events
+artifacts
+relationships
+
+Support:
+
+name search
+ID search
+tag search
+type filter
+
+Prepare APIs for future semantic search.
+```
+
+---
+
+# 22. THEMING
+
+```text
+Create Uriel semantic design tokens.
+
+Categories should include:
+
+prose
+AI
+prophecy
+lore
+entity
+character
+location
+event
+warning
+diagnostic
+reference
+relationship
+
+Keep the visual language restrained.
+
+Do not make the editor unreadable with excessive symbols or colors.
+
+Create theme documentation.
+```
+
+---
+
+# 23. EXPORT
+
+```text
+Create an export architecture.
+
+Do not implement every exporter immediately.
+
+Define interfaces for:
+
+Markdown
+Plain Text
+HTML
+PDF
+EPUB
+JSON
+Codex export
+
+The export architecture must separate:
+
+content
+metadata
+rendering
+
+Do not introduce large dependencies until an exporter actually requires them.
+```
+
+---
+
+# 24. TESTING
+
+```text
+Build a serious test suite.
+
+Test:
+
+project configuration
+entity schema
+parser
+lexer
+AST
+diagnostics
+Codex indexing
+relationships
+timeline
+continuity
+language features
+commands
+extension activation
+
+Include malformed input tests.
+
+The parser must never crash on malformed user documents.
+
+Test representative Uriel documents.
+
+Test plain prose.
+
+Test structured Uriel syntax.
+
+Test mixed prose and structured content.
+```
+
+---
+
+# 25. DOCUMENTATION
+
+```text
+Create:
+
+docs/architecture.md
+docs/uriellanguage.md
+docs/codex.md
+docs/entities.md
+docs/timeline.md
+docs/continuity.md
+docs/ai.md
+docs/development.md
+
+Document:
+
+architecture
+data flow
+package responsibilities
+language syntax
+project format
+Codex format
+extension commands
+testing
+development workflow
+
+Clearly state:
+
+Uriel Studio is separate from Uriel Snips.
+```
+
+---
+
+# 26. CI/CD
+
+```text
+Create GitHub Actions CI.
+
+Run:
+
+install
+lint
+typecheck
+test
+build
+
+If the repository is a monorepo, use the existing workspace tooling.
+
+Use Turbo where appropriate.
+
+Do not publish automatically.
+
+CI must fail on:
+
+TypeScript errors
+broken package imports
+test failures
+build failures
+invalid schemas
+```
+
+---
+
+# 27. SECURITY / ROBUSTNESS
+
+```text
+Audit Uriel Studio for basic security and robustness.
+
+Check:
+
+path traversal
+unsafe file writes
+untrusted project configuration
+malformed JSON
+malformed Uriel documents
+command arguments
+webview message handling
+external process execution
+dependency risks
+
+Never execute arbitrary document content as code.
+
+Treat project files as untrusted input.
+
+Fail safely.
+```
+
+---
+
+# 28. PERFORMANCE
+
+```text
+Optimize the architecture for large manuscripts.
+
+The system must avoid reparsing the entire project for every keystroke.
+
+Implement incremental or cached processing where practical.
+
+Consider:
+
+document caching
+entity index caching
+debounced parsing
+incremental diagnostics
+lazy Codex indexing
+
+Do not prematurely optimize trivial operations.
+
+Measure before introducing complexity.
+```
+
+---
+
+# 29. UX PASS
+
+```text
+Perform a complete UX review.
+
+Test the workflow:
+
+Create project
+↓
+Open manuscript
+↓
+Write prose
+↓
+Create character
+↓
+Reference character
+↓
+Open Codex
+↓
+Inspect relationships
+↓
+Create event
+↓
+Inspect timeline
+↓
+Run continuity check
+↓
+Fix issue
+
+Identify friction.
+
+Improve:
+
+commands
+labels
+errors
+navigation
+empty states
+loading states
+diagnostics
+
+Keep the interface author-focused.
+```
+
+---
+
+# 30. FINAL CODEX AUDIT
+
+Give Codex this **last prompt only after the implementation is substantially complete**:
+
+```text
+Perform the final engineering audit of Uriel Studio.
+
+Repository:
+
+https://github.com/P1llar4/uriel-studio.git
+
+DO NOT PUSH.
+DO NOT PUBLISH.
+
+Run the complete validation suite.
+
+Check:
+
+git status
+install
+lint
+typecheck
+test
+build
+
+Then inspect:
+
+package structure
+extension
+language
+parser
+AST
+entities
+Codex
+relationships
+timeline
+continuity
+manuscript
+commands
+UI
+AI abstraction
+Uriel Snips integration boundary
+documentation
+CI
+
+Return exactly:
+
+# URIEl STUDIO ENGINEERING AUDIT
+
+## Build
+PASS/FAIL
+
+## Typecheck
+PASS/FAIL
+
+## Tests
+PASS/FAIL
+
+## Lint
+PASS/FAIL
+
+## Extension
+PASS/FAIL
+
+## Parser
+PASS/FAIL
+
+## Codex
+PASS/FAIL
+
+## Timeline
+PASS/FAIL
+
+## Continuity
+PASS/FAIL
+
+## UI
+PASS/FAIL
+
+## AI Architecture
+PASS/FAIL
+
+## Uriel Snips Separation
+PASS/FAIL
+
+## Documentation
+PASS/FAIL
+
+## Critical Problems
+[list]
+
+## Non-Critical Problems
+[list]
+
+## Technical Debt
+[list]
+
+## Missing Features
+[list]
+
+## Files Added
+[list]
+
+## Files Modified
+[list]
+
+## Files Deleted
+[list]
+
+## Recommended Next Sprint
+[one concrete recommendation]
+
+Do not report a feature as PASS unless it was actually tested.
+```
+
+---
+
+# Final Architecture
+
+The two projects now have a clean division:
+
+```text
+                         URIEL ECOSYSTEM
+                               │
+                ┌──────────────┴──────────────┐
+                │                             │
+                ▼                             ▼
+       URIEL SNIPS                    URIEL STUDIO
+       Repository                     Repository
+                │                             │
+                │                             │
+        Writing snippets               Authoring platform
+        AI prompts                     VS Code extension
+        Templates                      Uriel language
+        Author workflows               Parser
+        Character templates             AST
+        Scene templates                 LSP
+        Lore templates                  Codex
+        Worldbuilding templates         Entities
+        Poetry                          Relationships
+        Revision                        Timeline
+        Publishing                      Continuity
+                                        Manuscript
+                                        AI context
+                                        UI
+                                        Export
+                │                             │
+                └──────── optional ───────────┘
+                         integration
+```
+
+### The key architectural rule
+
+**Uriel Snips = what the author inserts.**
+
+**Uriel Studio = where the author creates, organizes, understands, validates, and manages the entire fictional universe.**
+
+That separation prevents Uriel Studio from becoming a giant collection of hard-coded snippets and gives both projects room to evolve independently.
